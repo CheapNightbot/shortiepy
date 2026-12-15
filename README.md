@@ -1,5 +1,8 @@
 # shortiepy 🌸
 
+> [!IMPORTANT]
+> I personally removed shortiepy from PyPI because I don't think it's worth being on PyPI. Install it directly from GitHub with `pipx` or `uv` instead.
+
 Your local URL shortener (˶˘ ³˘)♡
 
 - 🔒 100% offline - no data leaves your machine
@@ -11,18 +14,22 @@ Your local URL shortener (˶˘ ³˘)♡
 
 ## Installation
 
-- **Using `pipx`** [Recommended]
-
-Follow instructions to install `pipx` here: [pipx.pypa.io/stable/installation](https://pipx.pypa.io/stable/installation/) and after installing `pipx` in your system, install `shortiepy`:
+- **Using [`pipx`](https://pipx.pypa.io/)**
 
 ```bash
-pipx install shortiepy
+pipx install git+https://github.com/CheapNightbot/shortiepy.git
 ```
 
-- **Using `pip`**
+- **Using [`uv`](https://docs.astral.sh/uv/)**:
 
 ```bash
-pip install shortiepy
+uv tool install git+https://github.com/CheapNightbot/shortiepy.git
+```
+
+To install a specific release, download its wheel from the [GitHub Releases](https://github.com/CheapNightbot/shortiepy/releases) page, then install the downloaded file (replace the version with the one you downloaded):
+
+```bash
+uv tool install ./shortiepy-1.2.3-py3-none-any.whl
 ```
 
 ### Run the server automatically on startup - Linux only [Optional]
@@ -157,20 +164,10 @@ git clone https://github.com/CheapNightbot/shortiepy.git && cd shortiepy
 - Install `shortiepy`:
 
 ```bash
-# Create a virtual environment (keeps things clean!)
-python -m venv .venv
-
-# Activate it
-source .venv/bin/activate  # Linux/macOS
-# OR
-.venv\Scripts\activate     # Windows
-
-# Install in editable mode (changes reflect instantly!)
-pip install -e .
+uv sync
 ```
 
-Now you can run `shortiepy` from anywhere in your terminal!
-Made a change? It’ll work immediately—no reinstall needed!
+Run the project with `uv run shortiepy`. The project is installed in editable mode, so changes take effect immediately.
 
 ### Updating Shell Completions
 
